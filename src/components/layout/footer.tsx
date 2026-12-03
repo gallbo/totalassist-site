@@ -34,7 +34,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h4 className="text-sm font-semibold text-white">Servicios</h4>
+          <p className="text-sm font-semibold text-white">Servicios</p>
           <ul className="mt-3 space-y-2 text-sm">
             {servicios.map((s) => (
               <li key={s} className="text-neutral-400">
@@ -45,7 +45,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h4 className="text-sm font-semibold text-white">Contacto</h4>
+          <p className="text-sm font-semibold text-white">Contacto</p>
           <ul className="mt-3 space-y-2 text-sm text-neutral-400">
             <li>
               <a

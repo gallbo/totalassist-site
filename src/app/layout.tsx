@@ -96,7 +96,7 @@ export const viewport: Viewport = {
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": ["Organization", "ProfessionalService"],
   name: siteConfig.name,
   alternateName: "Total Claim Assist",
   url: SITE_URL,
@@ -106,7 +106,13 @@ const organizationJsonLd = {
   email: siteConfig.email,
   telephone: `+${siteConfig.phoneRaw}`,
   areaServed: "MX",
-  sameAs: [siteConfig.whatsappUrl],
+  sameAs: [
+    "https://www.facebook.com/totalassistmx",
+    "https://www.instagram.com/totalassistmx",
+    "https://www.youtube.com/@Totalclaimassist",
+    "https://mx.linkedin.com/company/total-assist",
+    siteConfig.whatsappUrl,
+  ],
   contactPoint: [
     {
       "@type": "ContactPoint",

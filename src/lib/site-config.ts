@@ -153,13 +153,13 @@ export const faqs = [
   },
   {
     q: "¿Cómo crear mi cuenta?",
-    a: "Regístrate gratis con tu cédula de agente. En este video te mostramos el paso a paso para crear tu cuenta en Total Assist.",
+    a: "Para crear tu cuenta solo necesitas entrar a la página de registro, completar tus datos y confirmar tu acceso; una vez dentro podrás acceder al panel y gestionar tus casos.",
     videoSrc:
       "https://sttcamediaprod.blob.core.windows.net/tutoriales/crear-cuenta.mp4",
   },
   {
     q: "¿Cómo dar de alta un caso?",
-    a: "Una vez dentro del portal das de alta el siniestro de tu asegurado en unos minutos. Este video te guía en el registro de un caso.",
+    a: "Entra a la sección Casos, haz clic en + Nuevo caso, elige el tipo de póliza y completa los datos solicitados del siniestro.",
     videoSrc:
       "https://sttcamediaprod.blob.core.windows.net/tutoriales/alta-de-caso.mp4",
   },
@@ -382,13 +382,13 @@ export const homeFaqs = [
   },
   {
     q: "¿Cómo crear mi cuenta?",
-    a: "Regístrate gratis con tu cédula de agente. En este video te mostramos el paso a paso para crear tu cuenta en Total Assist.",
+    a: "Para crear tu cuenta solo necesitas entrar a la página de registro, completar tus datos y confirmar tu acceso; una vez dentro podrás acceder al panel y gestionar tus casos.",
     videoSrc:
       "https://sttcamediaprod.blob.core.windows.net/tutoriales/crear-cuenta.mp4",
   },
   {
     q: "¿Cómo dar de alta un caso?",
-    a: "Una vez dentro del portal das de alta el siniestro de tu asegurado en unos minutos. Este video te guía en el registro de un caso.",
+    a: "Entra a la sección Casos, haz clic en + Nuevo caso, elige el tipo de póliza y completa los datos solicitados del siniestro.",
     videoSrc:
       "https://sttcamediaprod.blob.core.windows.net/tutoriales/alta-de-caso.mp4",
   },

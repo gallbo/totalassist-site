@@ -9,9 +9,9 @@ export function Sedes() {
           <p className="text-brand-yellow text-xs font-semibold uppercase tracking-widest">
             Presencia nacional
           </p>
-          <h2 className="text-brand-navy mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
+          <p className="text-brand-navy mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
             Tres sedes para acompañarte donde estés
-          </h2>
+          </p>
         </div>
 
         <div className="mt-14 grid gap-6 md:grid-cols-3">
@@ -26,7 +26,7 @@ export function Sedes() {
               <p className="text-brand-yellow mt-5 text-xs font-semibold uppercase tracking-widest">
                 {s.label}
               </p>
-              <h3 className="text-brand-navy mt-1 text-xl font-semibold">{s.city}</h3>
+              <p className="text-brand-navy mt-1 text-xl font-semibold">{s.city}</p>
               <p className="mt-3 text-sm leading-relaxed text-neutral-600">{s.address}</p>
             </article>
           ))}

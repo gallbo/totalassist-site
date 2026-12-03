@@ -8,9 +8,9 @@ export function Proceso() {
           <p className="text-brand-yellow text-xs font-semibold uppercase tracking-widest">
             Cómo trabajamos
           </p>
-          <h2 className="text-brand-navy mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
+          <p className="text-brand-navy mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
             Del primer aviso a la resolución
-          </h2>
+          </p>
           <p className="mt-5 text-base leading-relaxed text-neutral-600">
             Intervenimos desde el momento en que el siniestro se reporta y acompañamos
             hasta el cierre del expediente.
@@ -24,7 +24,7 @@ export function Proceso() {
               className="relative rounded-2xl border border-neutral-200 bg-white p-6"
             >
               <span className="text-brand-yellow text-4xl font-bold">{p.step}</span>
-              <h3 className="text-brand-navy mt-3 text-lg font-semibold">{p.title}</h3>
+              <p className="text-brand-navy mt-3 text-lg font-semibold">{p.title}</p>
               <p className="mt-2 text-sm leading-relaxed text-neutral-600">{p.body}</p>
               {i < proceso.length - 1 && (
                 <span className="bg-brand-yellow absolute right-4 top-7 hidden h-px w-6 lg:block" />

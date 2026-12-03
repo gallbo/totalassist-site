@@ -7,7 +7,9 @@ import { AvisoPrivacidadContenido } from "@/components/aviso-privacidad-contenid
 export const metadata: Metadata = {
   title: "Aviso de privacidad",
   description: "Aviso de privacidad de Total Assist para agentes de seguros.",
-  alternates: { canonical: "/privacidad" },
+  // Mismo contenido que /aviso-de-privacidad-agentes: fuera del sitemap y con
+  // canonical a esa página para que no cuente como duplicado (dic-2026).
+  alternates: { canonical: "/aviso-de-privacidad-agentes" },
 };
 
 export default function PrivacidadPage() {

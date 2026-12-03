@@ -19,7 +19,7 @@ import { faqs } from "@/lib/site-config";
 // todos los campos (incluyendo images) para preservar el preview en redes sociales.
 export const metadata: Metadata = {
   // En la raíz no aplica el template "%s | Total Assist" del layout.
-  title: { absolute: "Respaldo profesional para agentes de seguros | Total Assist" },
+  title: { absolute: "Total Assist | Aliado estratégico en gestión de siniestros para agentes de seguros en México" },
   description:
     "Liberamos tu tiempo, integramos expedientes y damos seguimiento a tus siniestros. Servicio gratuito hasta diciembre 2026.",
   alternates: { canonical: "/" },
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     locale: "es_MX",
     url: "/",
     siteName: "Total Assist",
-    title: "Respaldo profesional para agentes de seguros | Total Assist",
+    title: "Total Assist | Aliado estratégico en gestión de siniestros para agentes de seguros en México",
     description:
       "Liberamos tu tiempo, integramos expedientes y damos seguimiento a tus siniestros. Gratis hasta diciembre 2026.",
     images: [
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Respaldo profesional para agentes de seguros | Total Assist",
+    title: "Total Assist | Aliado estratégico en gestión de siniestros para agentes de seguros en México",
     description:
       "Liberamos tu tiempo, integramos expedientes y damos seguimiento a tus siniestros. Gratis hasta diciembre 2026.",
     images: ["/brand/og-image-v3.png"],

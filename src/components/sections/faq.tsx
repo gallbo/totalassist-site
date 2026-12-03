@@ -67,13 +67,18 @@ export function Faq({
                 >
                   <div className="overflow-hidden">
                     {item.videoSrc ? (
-                      <video
-                        controls
-                        preload="none"
-                        className="aspect-video w-full rounded-xl bg-black"
-                      >
-                        <source src={item.videoSrc} type="video/mp4" />
-                      </video>
+                      <>
+                        <p className="mb-4 text-sm leading-relaxed text-neutral-600 sm:text-base">
+                          {item.a}
+                        </p>
+                        <video
+                          controls
+                          preload="none"
+                          className="aspect-video w-full rounded-xl bg-black"
+                        >
+                          <source src={item.videoSrc} type="video/mp4" />
+                        </video>
+                      </>
                     ) : (
                       <p className="text-sm leading-relaxed text-neutral-600 sm:text-base">
                         {item.a}

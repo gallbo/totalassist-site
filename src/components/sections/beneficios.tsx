@@ -32,9 +32,9 @@ export function Beneficios() {
           <p className="text-brand-yellow text-xs font-semibold uppercase tracking-widest">
             Por qué Total Assist
           </p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
+          <p className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
             Un equipo que ya hizo el camino
-          </h2>
+          </p>
         </div>
 
         <div className="mt-14 grid gap-6 md:grid-cols-3">
@@ -46,7 +46,7 @@ export function Beneficios() {
               <span className="bg-brand-yellow text-brand-navy inline-flex h-12 w-12 items-center justify-center rounded-full">
                 <Icon className="h-5 w-5" />
               </span>
-              <h3 className="mt-5 text-xl font-semibold">{title}</h3>
+              <p className="mt-5 text-xl font-semibold">{title}</p>
               <p className="mt-2 text-sm leading-relaxed text-neutral-300">{body}</p>
             </div>
           ))}
