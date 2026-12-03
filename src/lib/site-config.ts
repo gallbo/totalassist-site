@@ -11,7 +11,7 @@ export const siteConfig = {
   appUrl: process.env.NEXT_PUBLIC_TOTALASSIST_APP_URL || "https://totalclaimassist.app",
   redesSociales: {
     instagram: "https://www.instagram.com/totalassistmx/",
-    facebook: "https://www.facebook.com/profile.php?id=61588669220194&locale=es_LA",
+    facebook: "https://www.facebook.com/totalassistmx",
     youtube: "https://www.youtube.com/@Totalclaimassist",
     linkedin: "https://www.linkedin.com/company/total-assist/",
   },
