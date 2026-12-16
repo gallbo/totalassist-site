@@ -5,12 +5,7 @@ import Link from "next/link";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
-import {
-  ArrowLeft,
-  ArrowRight,
-  CheckCircle2,
-  MailCheck,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, MailCheck } from "lucide-react";
 import { BackgroundPattern } from "@/components/layout/background-pattern";
 import { Logo } from "@/components/layout/logo";
 import { ApiError, registrarBroker } from "@/lib/api/brokers";
@@ -152,21 +147,21 @@ export default function RegistroPage() {
           </Link>
         </div>
 
-        <div className="mt-10 grid flex-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
-          <aside className="hidden lg:col-span-5 lg:block">
+        <div className="mt-8 grid flex-1 gap-8 lg:mt-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <aside className="lg:col-span-5">
             <p className="text-brand-yellow text-xs font-semibold tracking-widest uppercase">
               Crea tu cuenta
             </p>
-            <h1 className="mt-4 text-4xl leading-[1.05] font-bold tracking-tight text-balance xl:text-5xl">
+            <h1 className="mt-3 text-3xl leading-[1.05] font-bold tracking-tight text-balance sm:text-4xl lg:mt-4 xl:text-5xl">
               Empieza a usar{" "}
               <span className="text-brand-yellow">Total Assist</span> en minutos
             </h1>
-            <p className="mt-5 text-base leading-relaxed text-neutral-300">
+            <p className="mt-4 text-sm leading-relaxed text-neutral-300 sm:text-base lg:mt-5">
               Activa tu cuenta y nuestro equipo se hará cargo de la operación de
               tus reclamaciones desde el primer día.
             </p>
 
-            <ul className="mt-8 space-y-3">
+            <ul className="mt-5 space-y-2.5 lg:mt-8 lg:space-y-3">
               {BENEFICIOS.map((b) => (
                 <li
                   key={b}
@@ -292,7 +287,9 @@ export default function RegistroPage() {
                           disabled={submitting}
                           className={inputClass(!!errors.telefono)}
                           {...register("telefono", {
-                            onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
+                            onChange: (
+                              e: React.ChangeEvent<HTMLInputElement>,
+                            ) => {
                               e.target.value = soloDiezDigitos(e.target.value);
                             },
                           })}
@@ -305,7 +302,9 @@ export default function RegistroPage() {
                         <input
                           type="checkbox"
                           checked={terminosAceptados}
-                          onChange={(e) => setTerminosAceptados(e.target.checked)}
+                          onChange={(e) =>
+                            setTerminosAceptados(e.target.checked)
+                          }
                           className="accent-brand-navy mt-0.5 h-4 w-4 shrink-0 cursor-pointer"
                         />
                         <span>
@@ -326,7 +325,9 @@ export default function RegistroPage() {
                         <input
                           type="checkbox"
                           checked={privacidadAceptada}
-                          onChange={(e) => setPrivacidadAceptada(e.target.checked)}
+                          onChange={(e) =>
+                            setPrivacidadAceptada(e.target.checked)
+                          }
                           className="accent-brand-navy mt-0.5 h-4 w-4 shrink-0 cursor-pointer"
                         />
                         <span>
