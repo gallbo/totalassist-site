@@ -7,7 +7,7 @@ export const siteConfig = {
   hours: "Lunes a viernes de 9:00 a.m. a 7:00 p.m. (hora del centro de México)",
   email: "contacto@totalclaimassist.com",
   yearsExperience: 27,
-  freeUntil: "diciembre 2026",
+  freeUntil: "diciembre 2027",
   appUrl: process.env.NEXT_PUBLIC_TOTALASSIST_APP_URL || "https://totalclaimassist.app",
   redesSociales: {
     instagram: "https://www.instagram.com/totalassistmx/",
@@ -132,7 +132,7 @@ export const faqs = [
   },
   {
     q: "¿Cuánto cuesta el servicio?",
-    a: "El servicio es gratuito hasta diciembre de 2026 para los agentes que se registren durante este periodo.",
+    a: "El servicio es gratuito hasta diciembre de 2027 para los agentes que se registren durante este periodo.",
     cta: { label: "Crea tu cuenta.", href: "/registro" },
   },
   {

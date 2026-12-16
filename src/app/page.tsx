@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   // En la raíz no aplica el template "%s | Total Assist" del layout.
   title: { absolute: "Total Assist | Aliado estratégico en gestión de siniestros para agentes de seguros en México" },
   description:
-    "Liberamos tu tiempo, integramos expedientes y damos seguimiento a tus siniestros. Servicio gratuito hasta diciembre 2026.",
+    "Liberamos tu tiempo, integramos expedientes y damos seguimiento a tus siniestros. Servicio gratuito hasta diciembre 2027.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     siteName: "Total Assist",
     title: "Total Assist | Aliado estratégico en gestión de siniestros para agentes de seguros en México",
     description:
-      "Liberamos tu tiempo, integramos expedientes y damos seguimiento a tus siniestros. Gratis hasta diciembre 2026.",
+      "Liberamos tu tiempo, integramos expedientes y damos seguimiento a tus siniestros. Gratis hasta diciembre 2027.",
     images: [
       {
         url: "/brand/og-image-v3.png",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Total Assist | Aliado estratégico en gestión de siniestros para agentes de seguros en México",
     description:
-      "Liberamos tu tiempo, integramos expedientes y damos seguimiento a tus siniestros. Gratis hasta diciembre 2026.",
+      "Liberamos tu tiempo, integramos expedientes y damos seguimiento a tus siniestros. Gratis hasta diciembre 2027.",
     images: ["/brand/og-image-v3.png"],
   },
 };
