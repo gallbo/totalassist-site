@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -9,7 +9,11 @@ import { ArrowLeft, ArrowRight, CheckCircle2, MailCheck } from "lucide-react";
 import { BackgroundPattern } from "@/components/layout/background-pattern";
 import { Logo } from "@/components/layout/logo";
 import { ApiError, registrarBroker } from "@/lib/api/brokers";
-import { registerSchema, type RegisterInput } from "@/lib/schemas/auth";
+import {
+  limpiarCedula,
+  registerSchema,
+  type RegisterInput,
+} from "@/lib/schemas/auth";
 import { siteConfig } from "@/lib/site-config";
 import { TERMINOS_VERSION } from "@/lib/terminos";
 import {
@@ -35,6 +39,64 @@ const ORDEN_CAMPOS: (keyof RegisterInput)[] = [
   "telefono",
 ];
 
+// Nombre de cada campo en la lista de "Te falta…" junto al botón.
+const NOMBRE_CAMPO: Record<keyof RegisterInput, string> = {
+  nombre: "tu nombre",
+  apellido_paterno: "tu apellido paterno",
+  apellido_materno: "tu apellido materno",
+  cedula: "tu cédula",
+  email: "tu correo",
+  telefono: "tu teléfono",
+};
+
+// Borrador del formulario en este dispositivo: quien sale (p. ej. del
+// navegador de Instagram) y regresa encuentra sus datos. Se borra al
+// registrarse y caduca en un día.
+const BORRADOR_KEY = "ta-registro-borrador";
+const BORRADOR_TTL_MS = 24 * 60 * 60 * 1000;
+
+function leerBorrador(): Partial<RegisterInput> | null {
+  try {
+    const crudo = window.localStorage.getItem(BORRADOR_KEY);
+    if (!crudo) return null;
+    const { t, v } = JSON.parse(crudo) as {
+      t: number;
+      v: Partial<RegisterInput>;
+    };
+    if (!t || Date.now() - t > BORRADOR_TTL_MS) {
+      window.localStorage.removeItem(BORRADOR_KEY);
+      return null;
+    }
+    return v;
+  } catch {
+    return null;
+  }
+}
+
+function guardarBorrador(v: Partial<RegisterInput>) {
+  try {
+    window.localStorage.setItem(
+      BORRADOR_KEY,
+      JSON.stringify({ t: Date.now(), v }),
+    );
+  } catch {
+    // Sin almacenamiento (modo privado): el formulario funciona igual.
+  }
+}
+
+function borrarBorrador() {
+  try {
+    window.localStorage.removeItem(BORRADOR_KEY);
+  } catch {
+    // nada
+  }
+}
+
+function enLista(partes: string[]) {
+  if (partes.length <= 1) return partes.join("");
+  return `${partes.slice(0, -1).join(", ")} y ${partes[partes.length - 1]}`;
+}
+
 const BENEFICIOS = [
   "Respaldo profesional en cada reclamación",
   `Sin costo hasta ${siteConfig.freeUntil}`,
@@ -47,17 +109,22 @@ export default function RegistroPage() {
   const [success, setSuccess] = useState<string | null>(null);
   const [terminosAceptados, setTerminosAceptados] = useState(false);
   const [privacidadAceptada, setPrivacidadAceptada] = useState(false);
+  // Se prende al primer intento de envío: desde ahí se muestran los avisos de
+  // las casillas y la lista de lo que falta.
+  const [intentoEnviar, setIntentoEnviar] = useState(false);
 
   const {
     register,
     handleSubmit,
     setError,
+    setValue,
+    reset,
     control,
     formState: { errors },
   } = useForm<RegisterInput>({
     resolver: zodResolver(registerSchema),
-    // Los errores aparecen al salir de cada campo; el botón de envío se
-    // habilita solo cuando todo el formulario es válido (ver formularioCompleto).
+    // Los errores aparecen al salir de cada campo. El botón siempre responde:
+    // si falta algo, lo marca y dice qué (ver onInvalid y faltantes).
     mode: "onTouched",
     defaultValues: {
       nombre: "",
@@ -85,6 +152,7 @@ export default function RegistroPage() {
         privacidad_version: PRIVACIDAD_VERSION,
       });
 
+      borrarBorrador();
       setSuccess(values.email);
       registrarEvento("registro_completo");
     } catch (error) {
@@ -108,22 +176,54 @@ export default function RegistroPage() {
     }
   };
 
-  // El botón de envío queda bloqueado hasta que el formulario esté completo y
-  // válido y ambas casillas estén marcadas.
+  const casillasCompletas = terminosAceptados && privacidadAceptada;
+
+  const llevarA = (el: HTMLElement | null, enfocar: boolean) => {
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (enfocar) el.focus({ preventScroll: true });
+  };
+
+  // El botón nunca se bloquea (salvo mientras se envía): si falta algo, los
+  // campos se marcan en rojo, junto al botón se dice qué falta y la vista se
+  // lleva al primero.
   const onValid = (values: RegisterInput) => {
+    setIntentoEnviar(true);
+    if (!casillasCompletas) {
+      registrarEvento("registro_incompleto");
+      llevarA(document.getElementById("casillas-registro"), false);
+      return;
+    }
     void confirmarRegistro(values);
   };
 
   const onInvalid = (fallos: Partial<Record<keyof RegisterInput, unknown>>) => {
+    setIntentoEnviar(true);
+    registrarEvento("registro_incompleto");
     const primero = ORDEN_CAMPOS.find((campo) => fallos[campo]);
-    const input = primero ? document.getElementById(primero) : null;
-    if (!input) return;
-    input.scrollIntoView({ behavior: "smooth", block: "center" });
-    input.focus({ preventScroll: true });
+    llevarA(primero ? document.getElementById(primero) : null, true);
   };
 
   const valores = useWatch({ control });
-  const formularioCompleto = registerSchema.safeParse(valores).success;
+
+  // Al entrar, recupera lo que la persona ya había escrito en este dispositivo.
+  useEffect(() => {
+    const borrador = leerBorrador();
+    if (borrador) reset({ ...borrador }, { keepDefaultValues: true });
+  }, [reset]);
+
+  // Guarda el borrador mientras escribe.
+  useEffect(() => {
+    if (success) return;
+    const hayAlgo = Object.values(valores).some((v) => !!v);
+    if (hayAlgo) guardarBorrador(valores);
+  }, [valores, success]);
+
+  const faltantes = [
+    ...ORDEN_CAMPOS.filter((c) => errors[c]).map((c) => NOMBRE_CAMPO[c]),
+    ...(!terminosAceptados ? ["aceptar los Términos y Condiciones"] : []),
+    ...(!privacidadAceptada ? ["aceptar el Aviso de Privacidad"] : []),
+  ];
 
   return (
     <div className="bg-brand-navy relative min-h-svh overflow-hidden text-white">
@@ -244,6 +344,7 @@ export default function RegistroPage() {
                         label="Cédula CNSF"
                         id="cedula"
                         error={errors.cedula?.message}
+                        hint="Viene en tu credencial de agente. Puedes escribirla con espacios o guiones."
                       >
                         <input
                           id="cedula"
@@ -255,7 +356,16 @@ export default function RegistroPage() {
                             inputClass(!!errors.cedula),
                             "placeholder:text-neutral-400",
                           )}
-                          {...register("cedula")}
+                          {...register("cedula", {
+                            onBlur: (e: React.FocusEvent<HTMLInputElement>) => {
+                              const limpia = limpiarCedula(e.target.value);
+                              if (limpia !== e.target.value) {
+                                setValue("cedula", limpia, {
+                                  shouldValidate: true,
+                                });
+                              }
+                            },
+                          })}
                         />
                       </Field>
 
@@ -297,8 +407,15 @@ export default function RegistroPage() {
                       </Field>
                     </div>
 
-                    <div className="space-y-2">
-                      <label className="flex cursor-pointer items-start gap-3 rounded-xl bg-neutral-50 p-4 text-xs leading-relaxed text-neutral-600">
+                    <div id="casillas-registro" className="space-y-2">
+                      <label
+                        className={cn(
+                          "flex cursor-pointer items-start gap-3 rounded-xl bg-neutral-50 p-4 text-xs leading-relaxed text-neutral-600",
+                          intentoEnviar &&
+                            !terminosAceptados &&
+                            "ring-state-danger ring-1",
+                        )}
+                      >
                         <input
                           type="checkbox"
                           checked={terminosAceptados}
@@ -321,7 +438,14 @@ export default function RegistroPage() {
                         </span>
                       </label>
 
-                      <label className="flex cursor-pointer items-start gap-3 rounded-xl bg-neutral-50 p-4 text-xs leading-relaxed text-neutral-600">
+                      <label
+                        className={cn(
+                          "flex cursor-pointer items-start gap-3 rounded-xl bg-neutral-50 p-4 text-xs leading-relaxed text-neutral-600",
+                          intentoEnviar &&
+                            !privacidadAceptada &&
+                            "ring-state-danger ring-1",
+                        )}
+                      >
                         <input
                           type="checkbox"
                           checked={privacidadAceptada}
@@ -354,15 +478,19 @@ export default function RegistroPage() {
                       </label>
                     </div>
 
+                    {intentoEnviar && faltantes.length > 0 && (
+                      <p
+                        role="alert"
+                        className="bg-state-danger/10 text-state-danger rounded-xl px-4 py-3 text-sm font-medium"
+                      >
+                        Para crear tu cuenta te falta {enLista(faltantes)}.
+                      </p>
+                    )}
+
                     <div className="mt-4 flex justify-center">
                       <button
                         type="submit"
-                        disabled={
-                          submitting ||
-                          !formularioCompleto ||
-                          !terminosAceptados ||
-                          !privacidadAceptada
-                        }
+                        disabled={submitting}
                         className="bg-brand-yellow hover:bg-brand-yellow-hover text-brand-navy rounded-pill inline-flex w-full items-center justify-center gap-2 px-10 py-4 text-base font-semibold shadow-lg transition-colors disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:px-14 sm:py-4 sm:text-lg"
                       >
                         {submitting ? (
